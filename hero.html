@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K2 – ヒーロー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sumi:   #1C2A1E;
+    --take:   #3D6B47;
+    --waka:   #7FAF7C;
+    --gold:   #C89A5C;
+    --washi:  #E8D9BC;
+    --kira:   #F5F1E9;
+    --serif:  'Noto Serif JP', serif;
+    --sans:   'Noto Sans JP', sans-serif;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow-x: hidden;
+    background: var(--sumi);
+  }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    font-family: var(--sans);
+  }
+
+  /* Background — deep forest gradient with texture */
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 120% 80% at 80% 40%, rgba(61,107,71,0.45) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 60% at 10% 80%, rgba(200,154,92,0.08) 0%, transparent 50%),
+      linear-gradient(160deg, #0e1a10 0%, #1C2A1E 40%, #243520 100%);
+  }
+
+  /* Subtle grid texture */
+  .hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  /* Vertical kanji accent — decorative */
+  .hero__kanji {
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: var(--serif);
+    font-size: clamp(4rem, 8vw, 7rem);
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: 0.2em;
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Gold vertical line accent */
+  .hero__line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+    opacity: 0.6;
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(80px, 12vw, 140px) clamp(24px, 6vw, 80px);
+    width: 100%;
+  }
+
+  /* Eyebrow */
+  .hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.2s forwards;
+  }
+  .hero__eyebrow-line {
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero__eyebrow-text {
+    font-family: var(--sans);
+    font-size: clamp(0.65rem, 1.2vw, 0.75rem);
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* Main heading */
+  .hero__h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--kira);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+  .hero__h1 em {
+    font-style: normal;
+    color: var(--gold);
+    display: block;
+  }
+
+  /* Divider */
+  .hero__divider {
+    width: 48px;
+    height: 2px;
+    background: var(--waka);
+    margin: 28px 0;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.55s forwards;
+  }
+
+  /* Subtext */
+  .hero__sub {
+    font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+    font-weight: 300;
+    line-height: 2;
+    color: rgba(245,241,233,0.65);
+    max-width: 520px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.65s forwards;
+  }
+
+  /* CTA */
+  .hero__cta-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--sumi);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: background 0.25s, transform 0.25s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: #ddb06e;
+    transform: translateY(-2px);
+  }
+  .btn-primary svg { flex-shrink: 0; }
+
+  .btn-secondary {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: rgba(245,241,233,0.6);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(245,241,233,0.2);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover {
+    color: var(--kira);
+    border-color: rgba(245,241,233,0.5);
+  }
+
+  /* Stats bar */
+  .hero__stats {
+    display: flex;
+    gap: 0;
+    margin-top: clamp(48px, 8vw, 80px);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 32px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 1s forwards;
+  }
+  .stat {
+    flex: 1;
+    padding-right: 32px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    margin-right: 32px;
+  }
+  .stat:last-child {
+    border-right: none;
+    margin-right: 0;
+    padding-right: 0;
+  }
+  .stat__num {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat__num sup {
+    font-size: 0.5em;
+    font-weight: 400;
+    vertical-align: super;
+  }
+  .stat__label {
+    font-size: clamp(0.7rem, 1.2vw, 0.78rem);
+    font-weight: 300;
+    color: rgba(245,241,233,0.45);
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+  }
+
+  /* Scroll indicator */
+  .hero__scroll {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.4s forwards;
+  }
+  .hero__scroll span {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.25);
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 44px;
+    background: linear-gradient(to bottom, transparent, rgba(200,154,92,0.5));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50%       { opacity: 1;   transform: scaleY(1.1); }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero__stats { flex-direction: column; gap: 24px; }
+    .stat { border-right: none; margin-right: 0; padding-right: 0; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 24px; margin-bottom: 0; }
+    .stat:last-child { border-bottom: none; padding-bottom: 0; }
+    .hero__kanji { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__grid"></div>
+  <div class="hero__line"></div>
+  <div class="hero__kanji">管理・信頼・安心</div>
+
+  <div class="hero__inner">
+    <div class="hero__eyebrow">
+      <div class="hero__eyebrow-line"></div>
+      <span class="hero__eyebrow-text">大分県由布市湯布院町 &nbsp;·&nbsp; 別荘地総合管理</span>
+    </div>
+
+    <h1 class="hero__h1">
+      大切な別荘を、<br>
+      <em>プロの手で守る。</em>
+    </h1>
+
+    <div class="hero__divider"></div>
+
+    <p class="hero__sub">
+      給排水・道路・清掃・緊急対応・建物点検まで。<br>
+      ケイツーテクニカルは、由布院の別荘地を<br>
+      現地から支える総合サイト管理会社です。
+    </p>
+
+    <div class="hero__cta-group">
+      <a href="#contact" class="btn-primary">
+        管理について相談する
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="#1C2A1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="#services" class="btn-secondary">サービスを見る</a>
+    </div>
+
+    <div class="hero__stats">
+      <div class="stat">
+        <div class="stat__num">50<sup>棟以上</sup></div>
+        <div class="stat__label">管理物件数</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num">1988</div>
+        <div class="stat__label">創業年</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num">由布院</div>
+        <div class="stat__label">湯布院町・塚原エリア対応</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+</body>
+</html>

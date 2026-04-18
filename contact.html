@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K2 – お問い合わせ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sumi:  #1C2A1E;
+    --take:  #3D6B47;
+    --waka:  #7FAF7C;
+    --gold:  #C89A5C;
+    --washi: #E8D9BC;
+    --kira:  #F5F1E9;
+    --serif: 'Noto Serif JP', serif;
+    --sans:  'Noto Sans JP', sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    background: var(--sumi);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  .section {
+    padding: clamp(60px, 10vw, 100px) clamp(20px, 5vw, 60px);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Eyebrow */
+  .section__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .eyebrow-line { width: 28px; height: 1px; background: var(--gold); }
+  .eyebrow-text {
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .section__title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--kira);
+    line-height: 1.35;
+    margin-bottom: 14px;
+  }
+
+  .section__sub {
+    font-size: clamp(0.85rem, 1.4vw, 0.95rem);
+    font-weight: 300;
+    color: rgba(245,241,233,0.55);
+    line-height: 2;
+    margin-bottom: 52px;
+    max-width: 500px;
+  }
+
+  /* Layout */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: clamp(32px, 6vw, 72px);
+    align-items: start;
+  }
+
+  /* Info side */
+  .contact-info {}
+
+  .info-block {
+    margin-bottom: 36px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .info-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .info-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .info-value {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--kira);
+    font-weight: 400;
+    line-height: 1.5;
+    text-decoration: none;
+    display: block;
+    transition: color 0.2s;
+  }
+  a.info-value:hover { color: var(--gold); }
+
+  .info-sub {
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: rgba(245,241,233,0.35);
+    margin-top: 5px;
+    line-height: 1.7;
+  }
+
+  .address-block {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(245,241,233,0.55);
+    line-height: 2;
+  }
+
+  /* Form side */
+  .contact-form {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: clamp(24px, 4vw, 40px);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+  .form-group--full { grid-column: 1 / -1; }
+
+  .form-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: rgba(245,241,233,0.5);
+    margin-bottom: 8px;
+  }
+  .form-label .req {
+    color: var(--gold);
+    margin-left: 3px;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+    color: var(--kira);
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    font-weight: 300;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.09);
+  }
+  .form-input::placeholder,
+  .form-textarea::placeholder {
+    color: rgba(245,241,233,0.2);
+  }
+  .form-select { cursor: pointer; }
+  .form-select option { background: var(--sumi); color: var(--kira); }
+  .form-textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.8;
+  }
+
+  .form-submit {
+    width: 100%;
+    padding: 15px;
+    background: var(--gold);
+    border: none;
+    border-radius: 2px;
+    color: var(--sumi);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+    margin-top: 4px;
+  }
+  .form-submit:hover {
+    background: #ddb06e;
+    transform: translateY(-1px);
+  }
+  .form-submit:active { transform: translateY(0); }
+
+  .form-note {
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: rgba(245,241,233,0.25);
+    text-align: center;
+    margin-top: 14px;
+    line-height: 1.7;
+  }
+
+  /* Success / error message */
+  #form-msg {
+    display: none;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.6;
+    text-align: center;
+  }
+  #form-msg.success {
+    background: rgba(61,107,71,0.25);
+    border: 1px solid rgba(127,175,124,0.3);
+    color: var(--waka);
+  }
+  #form-msg.error {
+    background: rgba(180,60,60,0.2);
+    border: 1px solid rgba(180,60,60,0.3);
+    color: #f4a0a0;
+  }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+
+  @media (max-width: 700px) {
+    .contact-layout { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="section" id="contact">
+
+  <div class="section__eyebrow reveal">
+    <div class="eyebrow-line"></div>
+    <span class="eyebrow-text">Contact / お問い合わせ</span>
+  </div>
+
+  <h2 class="section__title reveal">まずは、お気軽に<br>ご相談ください。</h2>
+
+  <p class="section__sub reveal">
+    管理内容のご質問、お見積もり依頼、現地調査のご依頼など、
+    どんな小さなことでもお気軽にお問い合わせください。
+    通常2営業日以内にご返信いたします。
+  </p>
+
+  <div class="contact-layout">
+
+    <!-- Contact info -->
+    <div class="contact-info reveal">
+
+      <div class="info-block">
+        <div class="info-label">お電話</div>
+        <a class="info-value" href="tel:0977852778">0977-85-2778</a>
+        <div class="info-sub">月〜金&nbsp; 9:00 – 17:00<br>土日・祝日休業</div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">メール</div>
+        <a class="info-value" href="mailto:ykk2@power-guard.jp" style="font-size:1rem; word-break:break-all;">ykk2@power-guard.jp</a>
+        <div class="info-sub">24時間受付<br>2営業日以内にご返信</div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">所在地</div>
+        <div class="address-block">
+          〒879-5101<br>
+          大分県由布市<br>
+          湯布院町塚原1217番地の1<br>
+          有限会社ケイツー・テクニカル
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Form -->
+    <div class="contact-form reveal reveal-delay-2">
+      <form id="k2-form" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="f-name">お名前<span class="req">*</span></label>
+            <input class="form-input" type="text" id="f-name" name="name" placeholder="山田 太郎" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-phone">電話番号</label>
+            <input class="form-input" type="tel" id="f-phone" name="phone" placeholder="0977-XX-XXXX">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-email">メールアドレス<span class="req">*</span></label>
+          <input class="form-input" type="email" id="f-email" name="email" placeholder="example@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-type">物件タイプ</label>
+          <select class="form-select" id="f-type" name="type">
+            <option value="">選択してください</option>
+            <option>別荘・ヴィラ</option>
+            <option>ホテル・旅館</option>
+            <option>一般住宅</option>
+            <option>土地・更地</option>
+            <option>その他</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-service">ご相談内容</label>
+          <select class="form-select" id="f-service" name="service">
+            <option value="">選択してください</option>
+            <option>給排水・インフラ管理</option>
+            <option>道路・共有部の管理</option>
+            <option>清掃・環境整備</option>
+            <option>緊急対応・巡回</option>
+            <option>建物点検・修繕手配</option>
+            <option>管理組合サポート</option>
+            <option>管理全般のご相談</option>
+            <option>その他</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-msg">メッセージ<span class="req">*</span></label>
+          <textarea class="form-textarea" id="f-msg" name="message" placeholder="ご相談内容をご自由にお書きください。" required></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">送信する →</button>
+
+        <div class="form-note">
+          送信いただいた個人情報は、お問い合わせへの回答のみに使用いたします。
+        </div>
+
+        <div id="form-msg"></div>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Form — sends to Formspree (free service, no backend needed)
+  // Replace YOUR_FORM_ID below after signing up at formspree.io
+  const form = document.getElementById('k2-form');
+  const msg  = document.getElementById('form-msg');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('.form-submit');
+
+    if (!form.checkValidity()) {
+      msg.className = 'error';
+      msg.style.display = 'block';
+      msg.textContent = '必須項目（*）をすべてご入力ください。';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = '送信中…';
+
+    try {
+      // Option 1: Formspree (recommended — sign up free at formspree.io)
+      // const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      //   method: 'POST',
+      //   headers: { 'Accept': 'application/json' },
+      //   body: new FormData(form)
+      // });
+
+      // Option 2: Google Forms — replace with your Google Form action URL
+      // const res = await fetch('YOUR_GOOGLE_FORM_URL', { method: 'POST', body: new FormData(form) });
+
+      // Placeholder — shows success for now, connect to Formspree or Google Forms
+      await new Promise(r => setTimeout(r, 800));
+      msg.className = 'success';
+      msg.style.display = 'block';
+      msg.textContent = 'お問い合わせを受け付けました。2営業日以内にご連絡いたします。ありがとうございました。';
+      form.reset();
+    } catch(err) {
+      msg.className = 'error';
+      msg.style.display = 'block';
+      msg.textContent = '送信に失敗しました。お電話（0977-85-2778）またはメールでご連絡ください。';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '送信する →';
+    }
+  });
+</script>
+</body>
+</html>

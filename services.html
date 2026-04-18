@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K2 – サービス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sumi:  #1C2A1E;
+    --take:  #3D6B47;
+    --waka:  #7FAF7C;
+    --gold:  #C89A5C;
+    --washi: #E8D9BC;
+    --kira:  #F5F1E9;
+    --serif: 'Noto Serif JP', serif;
+    --sans:  'Noto Sans JP', sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    background: var(--kira);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  .section {
+    padding: clamp(60px, 10vw, 100px) clamp(20px, 5vw, 60px);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .section__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .eyebrow-line { width: 28px; height: 1px; background: var(--gold); }
+  .eyebrow-text {
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .section__title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--sumi);
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .section__sub {
+    font-size: clamp(0.88rem, 1.5vw, 0.98rem);
+    font-weight: 300;
+    color: #5a6a5c;
+    line-height: 2;
+    max-width: 560px;
+    margin-bottom: 56px;
+  }
+
+  /* Pain points strip */
+  .pain-strip {
+    background: var(--sumi);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-bottom: 56px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px 28px;
+    align-items: start;
+  }
+  .pain-label {
+    grid-column: 1 / -1;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  .pain-list {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px 28px;
+  }
+  .pain-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(245,241,233,0.75);
+    line-height: 1.7;
+  }
+  .pain-item::before {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  /* Service grid */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    background: rgba(61,107,71,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .svc-card {
+    background: var(--kira);
+    padding: 36px 32px;
+    position: relative;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .svc-card:hover {
+    background: #fff;
+  }
+  .svc-card:hover .svc-card__bar { transform: scaleX(1); }
+
+  .svc-card__bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--take);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .svc-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 4px;
+    background: rgba(61,107,71,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    transition: background 0.3s;
+  }
+  .svc-card:hover .svc-card__icon { background: rgba(61,107,71,0.18); }
+
+  .svc-card__num {
+    font-family: var(--serif);
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .svc-card__title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--sumi);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .svc-card__desc {
+    font-size: 0.83rem;
+    font-weight: 300;
+    color: #5a6a5c;
+    line-height: 1.9;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+  .reveal-delay-6 { transition-delay: 0.6s; }
+
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .pain-strip { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="section" id="services">
+
+  <!-- Header -->
+  <div class="section__eyebrow reveal">
+    <div class="eyebrow-line"></div>
+    <span class="eyebrow-text">Services / サービス</span>
+  </div>
+  <h2 class="section__title reveal">別荘地の「困った」を、<br>すべて任せられる。</h2>
+  <p class="section__sub reveal">
+    インフラから緊急対応まで。オーナー様が遠方にいても、
+    K2のチームが現地で24時間体制でお客様の大切な資産を守ります。
+  </p>
+
+  <!-- Pain points -->
+  <div class="pain-strip reveal">
+    <div class="pain-label">こんなお悩みはありませんか？</div>
+    <div class="pain-list">
+      <div class="pain-item">長期不在中の水道・設備トラブルが心配</div>
+      <div class="pain-item">管理費の内訳が不透明で不安</div>
+      <div class="pain-item">緊急時に対応してくれる業者がいない</div>
+      <div class="pain-item">道路や共用部の維持管理が手つかず</div>
+      <div class="pain-item">建物の劣化に気づかず放置してしまっている</div>
+      <div class="pain-item">管理組合の運営が負担になっている</div>
+    </div>
+  </div>
+
+  <!-- Services grid -->
+  <div class="services-grid">
+
+    <div class="svc-card reveal reveal-delay-1">
+      <div class="svc-card__bar"></div>
+      <div class="svc-card__icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M11 3C7.5 3 5 6 5 9c0 4 6 11 6 11s6-7 6-11c0-3-2.5-6-6-6z" stroke="#3D6B47" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="11" cy="9" r="2" stroke="#3D6B47" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <span class="svc-card__num">01</span>
+      <h3 class="svc-card__title">給排水・インフラ管理</h3>
+      <p class="svc-card__desc">上下水道の定期点検・維持管理、配管の劣化診断、緊急漏水対応。別荘地特有の高低差のある地形にも対応した専門的な水道管理を行います。</p>
+    </div>
+
+    <div class="svc-card reveal reveal-delay-2">
+      <div class="svc-card__bar"></div>
+      <div class="svc-card__icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M3 11h16M3 7h16M3 15h10" stroke="#3D6B47" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="svc-card__num">02</span>
+      <h3 class="svc-card__title">道路・共有部の維持管理</h3>
+      <p class="svc-card__desc">私道の補修・除草・排水対策、共用施設の定期清掃と安全点検。別荘地内の道路環境を良好に保ち、オーナー様が訪れた際の快適さを維持します。</p>
+    </div>
+
+    <div class="svc-card reveal reveal-delay-3">
+      <div class="svc-card__bar"></div>
+      <div class="svc-card__icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M4 17l4-4 3 3 6-8" stroke="#3D6B47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="3" y="3" width="16" height="16" rx="2" stroke="#3D6B47" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <span class="svc-card__num">03</span>
+      <h3 class="svc-card__title">清掃・環境整備</h3>
+      <p class="svc-card__desc">敷地内・建物周囲の定期清掃、草刈り、落ち葉・雪の除去。由布院の豊かな自然の中でも、別荘の美観と衛生環境を年間を通じて維持します。</p>
+    </div>
+
+    <div class="svc-card reveal reveal-delay-4">
+      <div class="svc-card__bar"></div>
+      <div class="svc-card__icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <circle cx="11" cy="11" r="8" stroke="#C89A5C" stroke-width="1.5"/>
+          <path d="M11 7v4l2.5 2.5" stroke="#C89A5C" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="svc-card__num">04</span>
+      <h3 class="svc-card__title">緊急対応・定期巡回</h3>
+      <p class="svc-card__desc">台風・大雪・設備故障などの緊急時に現地スタッフが迅速対応。不在時の定期巡回で異常を早期発見し、オーナー様へリアルタイムで状況を報告します。</p>
+    </div>
+
+    <div class="svc-card reveal reveal-delay-5">
+      <div class="svc-card__bar"></div>
+      <div class="svc-card__icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M11 3L4 8v11h5v-5h4v5h5V8L11 3z" stroke="#C89A5C" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="svc-card__num">05</span>
+      <h3 class="svc-card__title">建物点検・修繕手配</h3>
+      <p class="svc-card__desc">屋根・外壁・基礎の定期点検、劣化箇所の記録・報告、修繕業者の選定と工事管理まで一括対応。月次レポートでいつでも建物の状態を把握できます。</p>
+    </div>
+
+    <div class="svc-card reveal reveal-delay-6">
+      <div class="svc-card__bar"></div>
+      <div class="svc-card__icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M17 10c0 5-6 9-6 9s-6-4-6-9a6 6 0 0112 0z" stroke="#3D6B47" stroke-width="1.5"/>
+          <path d="M8 10l2 2 4-4" stroke="#3D6B47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="svc-card__num">06</span>
+      <h3 class="svc-card__title">管理組合サポート</h3>
+      <p class="svc-card__desc">総会の運営補助、議事録作成、管理費の収支報告・明細開示。透明性の高い運営でオーナー様同士のコミュニティを支え、資産価値の維持に貢献します。</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
